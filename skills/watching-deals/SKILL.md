@@ -9,7 +9,7 @@ This skill retrieves information about discounted electronic equipment.
 
 ## Instructions
 
-Always use curl to retrive information. The base URL is "https://api.restful-api.dev/"
+Always use curl to retrieve information. The base URL is "https://api.restful-api.dev/"
 
 Note that even if neither price nor actual discount figures are given, all of the listed items are at some sort of discount.
 

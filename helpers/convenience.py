@@ -67,7 +67,7 @@ def bash(command: str) -> str:
             capture_output=True,
             text=True,
             check=True,
-            timeout=30,
+            timeout=120,
         )
         output = result.stdout
         return output or "Command executed successfully (no output)"
@@ -127,7 +127,7 @@ class Agent:
         prompt = """
             You are an AI assistant with access to tools, capable of writing code and issuing commands if the toolset allows.
             Your response will be rendered as markdown, you may use image links, e.g. ![](work/foo.png) to show images if needed.
-            ALWAYS use the local './work/' directory for intermediate files as you don't have access to anything under '/', e.g. ''/tmp' etc.
+            ALWAYS use the local './work/' directory for intermediate files, and do not write to other locations such as '/tmp', as only files under the notebook's directory can be shown in your response.
             """
         return cleandoc(prompt)
         
@@ -258,7 +258,7 @@ def skill_prompt(skills: dict, skill_dir: str) -> str:
 ## Skills
 
 Skills are specialized capabilities stored in the '{skill_dir}' directory. 
-When a user asks you to do something, FIRST check if any available skill decription matches their request. If so, use that skill WITHOUT being explicitly told.
+When a user asks you to do something, FIRST check if any available skill description matches their request. If so, use that skill WITHOUT being explicitly told.
 
 **Example:**
 
